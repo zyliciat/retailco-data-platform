@@ -13,7 +13,7 @@ This is a exercise data platform just for practice.
 | CRM master data | CRM team | A live Azure SQL database | You must read it without hurting the source; no files |
 
 
-## 2 Infra
+## 2 Infra Setup
 RetailCo will be based in Singapore. All resources in Azure portal will be named `type-project-purpose-env`
 
 1. Create all these infra resources
@@ -39,4 +39,24 @@ can also open a new notebook and do sql check:
 - select current_catalog();
 - select current_user();
 
+## 3 databricks Environment set up
 
+### Databricks mock user account and group creation and role assignments 
+Create a databricks admin account and grant owner privileged access in azure portal to the subscription
+
+Then go to databricks account console to create 3 groups: retailco_engineers, retailco_analysts, retail_pii_readers, retailco_country_sg
+ https://accounts.azuredatabricks.net/ 
+
+can create additional mock accounts
+accounts used:
+- DB admin account: dbadmin@xx.onmicrosoft.com
+- Engineer 1 account:  engineer1@xx.onmicrosoft.com
+- Engineer 2:  engineer2@xx.onmicrosoft.com
+- Analyst 1: analyst1@xx.onmicrosoft.com
+- Analyst 2: analyst2@xx.onmicrosoft.com
+
+Create the users in entra id dont assign them any role in azure portal then on databricks with the admin account, add the members to the groups and grant the group `user` rights to the workspace. 
+Assign DB admin account admin access to the databricks workspace as well
+
+### Create service principal to run jobs autonomously
+Add new service principal called sp-retailco-deployer, then add this service principal as a user in your workspace. (use the application ID)
