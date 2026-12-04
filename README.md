@@ -30,10 +30,11 @@ RetailCo will be based in Singapore. All resources in Azure portal will be named
 | Security Groups | retailco_engineers, retailco_analysts, retail_pii_readers |
 
 Infra configs:
+- when creating the storage account make sure hierarchical namespace is enabled
 - grant key vault secrets officer to be able to add secrets
 - grant the access connector storage blob data contributor access
+- Check in databricks that there is a catalog named after your workspace which means that unity catalog is enabled
 
-Check in databricks that there is a catalog named after your workspace which means that unity catalog is enabled
 can also open a new notebook and do sql check:
 - select current_metastore();
 - select current_catalog();
@@ -59,4 +60,17 @@ Create the users in entra id dont assign them any role in azure portal then on d
 Assign DB admin account admin access to the databricks workspace as well
 
 ### Create service principal to run jobs autonomously
-Add new service principal called sp-retailco-deployer, then add this service principal as a user in your workspace. (use the application ID)
+In databricks account console, add new service principal called sp-retailco-deployer, then add this service principal as a user in your workspace. (use the application ID)
+
+### Storage credentials and external location
+in databricks workspace, under catalog, add a new credential cred_retailco_lab with azure managed identity, and plug in the ID of the access connector created on azure portal. (use the ID from the properties tab)
+
+### Create external locations in the catalog
+
+Create landing, dev and prod containers on ADLS, where the ADLS storage account is `stretailcolab`.
+
+| Name | URL | Credential |
+|---|---|---|
+| loc_landing | `abfss://landing@<storageaccount>.dfs.core.windows.net/` | `cred_retailco_lab` |
+| loc_dev | `abfss://dev@<storageaccount>.dfs.core.windows.net/` | `cred_retailco_lab` |
+| loc_prod | `abfss://prod@<storageaccount>.dfs.core.windows.net/` | `cred_retailco_lab` |
