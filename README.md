@@ -12,6 +12,7 @@ This is a exercise data platform just for practice.
 | Products | Merchandising | Full snapshot CSV every night | Discontinued products disappear from the file; prices change |
 | CRM master data | CRM team | A live Azure SQL database | You must read it without hurting the source; no files |
 
+linked github account in databricks settings to allow databricks to do push and pulls to github repos, and clone github repo
 
 ## 2 Infra Setup
 RetailCo will be based in Singapore. All resources in Azure portal will be named `type-project-purpose-env`
