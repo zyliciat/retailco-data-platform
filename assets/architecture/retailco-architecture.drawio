@@ -1,0 +1,422 @@
+<mxfile host="Electron" pages="4">
+  <diagram id="arch" name="1. Azure architecture">
+    <mxGraphModel dx="1294" dy="1039" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="arch-1" parent="1" style="text;html=1;fontSize=18;align=left;verticalAlign=middle;whiteSpace=wrap;" value="&lt;b&gt;RetailCo data platform: Azure architecture&lt;/b&gt;" vertex="1">
+          <mxGeometry height="36" width="1000" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-2" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=top;spacing=8;container=1;collapsible=0;recursiveResize=0;fillOpacity=45;dashed=1;" value="&lt;b&gt;Azure subscription&lt;/b&gt; · rg-retailco-lab-sea (Southeast Asia)" vertex="1">
+          <mxGeometry height="590" width="340" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-3" parent="arch-2" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Microsoft Entra ID&lt;/b&gt;&lt;br&gt;users, groups, sp-retailco-deployer" vertex="1">
+          <mxGeometry height="80" width="300" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-4" parent="arch-2" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Key Vault&lt;/b&gt;&lt;br&gt;kv-retailco-lab-sea&lt;br&gt;&lt;i&gt;crm-sql-password&lt;/i&gt;" vertex="1">
+          <mxGeometry height="80" width="300" x="20" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-5" parent="arch-2" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Azure SQL Database&lt;/b&gt;&lt;br&gt;sql-retailco-crm / sqldb-crm&lt;br&gt;&lt;i&gt;CRM source system&lt;/i&gt;" vertex="1">
+          <mxGeometry height="80" width="300" x="20" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-6" parent="arch-2" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;ADLS Gen2 · stretailcolab&lt;/b&gt;&lt;br&gt;containers: landing, dev, prod&lt;br&gt;&lt;i&gt;hierarchical namespace on&lt;/i&gt;" vertex="1">
+          <mxGeometry height="80" width="300" x="20" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-7" parent="arch-2" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Access connector&lt;/b&gt;&lt;br&gt;ac-retailco-lab-sea&lt;br&gt;&lt;i&gt;managed identity: Storage Blob Data Contributor&lt;/i&gt;" vertex="1">
+          <mxGeometry height="80" width="300" x="20" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-8" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontSize=12;align=center;verticalAlign=top;spacing=8;container=1;collapsible=0;recursiveResize=0;fillOpacity=45;dashed=1;" value="&lt;b&gt;Databricks workspace&lt;/b&gt; · dbw-retailco-lab-sea (Premium)" vertex="1">
+          <mxGeometry height="590" width="360" x="460" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-9" parent="arch-8" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Unity Catalog&lt;/b&gt;&lt;br&gt;retailco_dev · retailco_prod&lt;br&gt;&lt;i&gt;groups, grants, row filters, masks&lt;/i&gt;" vertex="1">
+          <mxGeometry height="80" width="320" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-10" parent="arch-8" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Secret scope: retailco&lt;/b&gt;&lt;br&gt;Key Vault-backed" vertex="1">
+          <mxGeometry height="80" width="320" x="20" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-11" parent="arch-8" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Ingestion&lt;/b&gt;&lt;br&gt;Auto Loader · COPY INTO · Lakehouse Federation" vertex="1">
+          <mxGeometry height="80" width="320" x="20" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-12" parent="arch-8" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Lakeflow pipelines &amp;amp; jobs&lt;/b&gt;&lt;br&gt;bronze → silver → gold" vertex="1">
+          <mxGeometry height="80" width="320" x="20" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-13" parent="arch-8" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;SQL warehouse + dashboard&lt;/b&gt;&lt;br&gt;gold.daily_sales for the CFO" vertex="1">
+          <mxGeometry height="80" width="320" x="20" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-14" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EAF3DE;strokeColor=#3B6D11;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;GitHub&lt;/b&gt;&lt;br&gt;repo + Actions&lt;br&gt;&lt;i&gt;deploys bundles via OIDC&lt;/i&gt;" vertex="1">
+          <mxGeometry height="80" width="260" x="900" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-15" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Analysts&lt;/b&gt;&lt;br&gt;read gold only" vertex="1">
+          <mxGeometry height="80" width="260" x="900" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-16" edge="1" parent="1" source="arch-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="arch-9" value="identities &amp;amp; groups">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-17" edge="1" parent="1" source="arch-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="arch-10" value="secrets">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-18" edge="1" parent="1" source="arch-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="arch-11" value="federation (read-only)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-19" edge="1" parent="1" source="arch-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="arch-12" value="files &amp;amp; Delta tables">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-20" edge="1" parent="1" source="arch-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="arch-6" value="managed identity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-21" edge="1" parent="1" source="arch-11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="arch-12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-22" edge="1" parent="1" source="arch-12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="arch-13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-23" edge="1" parent="1" source="arch-14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="arch-12" value="bundle deploy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arch-24" edge="1" parent="1" source="arch-13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="arch-15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="uc" name="2. Storage and Unity Catalog">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="uc-1" value="&lt;b&gt;How storage maps to Unity Catalog&lt;/b&gt;" style="text;html=1;fontSize=18;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="0" width="1000" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-2" value="&lt;b&gt;Storage credential&lt;/b&gt;&lt;br&gt;cred_retailco_lab → access connector identity" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="440" y="50" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-3" value="&lt;b&gt;External location: loc_landing&lt;/b&gt;&lt;br&gt;abfss://landing@…/" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="170" width="340" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-4" value="&lt;b&gt;External location: loc_dev&lt;/b&gt;&lt;br&gt;abfss://dev@…/" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="440" y="170" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-5" value="&lt;b&gt;External location: loc_prod&lt;/b&gt;&lt;br&gt;abfss://prod@…/" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="800" y="170" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#534AB7;fontSize=11;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc-2" target="uc-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#534AB7;fontSize=11;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc-2" target="uc-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#534AB7;fontSize=11;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc-2" target="uc-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-9" value="&lt;b&gt;landing&lt;/b&gt; container · files as delivered" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=top;spacing=8;container=1;collapsible=0;recursiveResize=0;fillOpacity=45;" vertex="1" parent="1">
+          <mxGeometry x="40" y="290" width="340" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-10" value="&lt;b&gt;dev/&lt;/b&gt;&lt;br&gt;orders/, customers_cdc/, products/" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="uc-9">
+          <mxGeometry x="20" y="50" width="140" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-11" value="&lt;b&gt;prod/&lt;/b&gt;&lt;br&gt;same folders" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="uc-9">
+          <mxGeometry x="180" y="50" width="140" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-12" value="&lt;b&gt;dev container&lt;/b&gt;&lt;br&gt;managed Delta tables of retailco_dev&lt;br&gt;&lt;i&gt;Unity Catalog owns these files&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="440" y="290" width="300" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-13" value="&lt;b&gt;prod container&lt;/b&gt;&lt;br&gt;managed Delta tables of retailco_prod&lt;br&gt;&lt;i&gt;Unity Catalog owns these files&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="800" y="290" width="300" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#534AB7;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc-3" target="uc-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#534AB7;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc-4" target="uc-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#534AB7;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc-5" target="uc-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-17" value="&lt;b&gt;Catalog retailco_dev&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=12;align=center;verticalAlign=top;spacing=8;container=1;collapsible=0;recursiveResize=0;fillOpacity=45;" vertex="1" parent="1">
+          <mxGeometry x="440" y="540" width="300" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-18" value="&lt;b&gt;landing.source_files&lt;/b&gt;&lt;br&gt;&lt;i&gt;external volume&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="uc-17">
+          <mxGeometry x="20" y="36" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-19" value="&lt;b&gt;bronze · silver · gold&lt;/b&gt;&lt;br&gt;&lt;i&gt;managed tables&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="uc-17">
+          <mxGeometry x="20" y="90" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-20" value="&lt;b&gt;ops.checkpoints&lt;/b&gt;&lt;br&gt;&lt;i&gt;managed volume&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="uc-17">
+          <mxGeometry x="20" y="144" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-21" value="&lt;b&gt;Catalog retailco_prod&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=12;align=center;verticalAlign=top;spacing=8;container=1;collapsible=0;recursiveResize=0;fillOpacity=45;" vertex="1" parent="1">
+          <mxGeometry x="800" y="540" width="300" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-22" value="&lt;b&gt;landing.source_files&lt;/b&gt;&lt;br&gt;&lt;i&gt;external volume&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="uc-21">
+          <mxGeometry x="20" y="36" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-23" value="&lt;b&gt;bronze · silver · gold&lt;/b&gt;&lt;br&gt;&lt;i&gt;managed tables&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="uc-21">
+          <mxGeometry x="20" y="90" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-24" value="&lt;b&gt;ops.checkpoints&lt;/b&gt;&lt;br&gt;&lt;i&gt;managed volume&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="uc-21">
+          <mxGeometry x="20" y="144" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-25" value="managed location" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc-17" target="uc-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-26" value="managed location" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc-21" target="uc-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-27" value="volume → landing/dev/" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#185FA5;fontSize=11;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc-18" target="uc-10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="130" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uc-28" value="volume → landing/prod/" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#185FA5;fontSize=11;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc-22" target="uc-11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="600" />
+              <mxPoint x="780" y="780" />
+              <mxPoint x="290" y="780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="flow" name="3. Data flow (medallion)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="flow-1" value="&lt;b&gt;Data flow: sources → landing → bronze → silver → gold&lt;/b&gt;" style="text;html=1;fontSize=18;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="0" width="1000" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-2" value="&lt;b&gt;Sources&lt;/b&gt;" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-3" value="&lt;b&gt;Landing&lt;/b&gt;" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="290" y="40" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-4" value="&lt;b&gt;Bronze · as received&lt;/b&gt;" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F6E7D8;strokeColor=#8A5A2B;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="540" y="40" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-5" value="&lt;b&gt;Silver · cleaned, conformed&lt;/b&gt;" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEF0F2;strokeColor=#5F6670;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="790" y="40" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-6" value="&lt;b&gt;Gold · business-ready&lt;/b&gt;" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FBF0C9;strokeColor=#8A6A0A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="40" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-7" value="&lt;b&gt;Consumers&lt;/b&gt;" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="40" width="190" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-8" value="&lt;b&gt;Web orders&lt;/b&gt;&lt;br&gt;&lt;i&gt;JSON, several per day&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-9" value="&lt;b&gt;Customer changes&lt;/b&gt;&lt;br&gt;&lt;i&gt;CDC CSV with seq&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-10" value="&lt;b&gt;Products&lt;/b&gt;&lt;br&gt;&lt;i&gt;nightly full snapshot CSV&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="270" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-11" value="&lt;b&gt;CRM loyalty&lt;/b&gt;&lt;br&gt;&lt;i&gt;Azure SQL table&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-12" value="&lt;b&gt;landing.source_files&lt;/b&gt;&lt;br&gt;orders/&lt;br&gt;customers_cdc/&lt;br&gt;products/" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="290" y="90" width="200" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-13" value="&lt;b&gt;Lakehouse Federation&lt;/b&gt;&lt;br&gt;crm_federated" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="290" y="360" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-14" value="&lt;b&gt;bronze.orders&lt;/b&gt;&lt;br&gt;&lt;i&gt;Auto Loader&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F6E7D8;strokeColor=#8A5A2B;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="540" y="90" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-15" value="&lt;b&gt;bronze.customers_cdc&lt;/b&gt;&lt;br&gt;&lt;i&gt;Auto Loader&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F6E7D8;strokeColor=#8A5A2B;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="540" y="180" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-16" value="&lt;b&gt;bronze.products&lt;/b&gt;&lt;br&gt;&lt;i&gt;COPY INTO&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F6E7D8;strokeColor=#8A5A2B;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="540" y="270" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-17" value="&lt;b&gt;bronze.crm_loyalty&lt;/b&gt;&lt;br&gt;&lt;i&gt;high-watermark load&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F6E7D8;strokeColor=#8A5A2B;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="540" y="360" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-18" value="&lt;b&gt;silver.orders, order_lines&lt;/b&gt;&lt;br&gt;&lt;i&gt;bad rows → orders_quarantine&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEF0F2;strokeColor=#5F6670;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="790" y="90" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-19" value="&lt;b&gt;silver.customers&lt;/b&gt;&lt;br&gt;&lt;i&gt;+ customers_history (SCD2)&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEF0F2;strokeColor=#5F6670;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="790" y="180" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-20" value="&lt;b&gt;silver.products&lt;/b&gt;&lt;br&gt;&lt;i&gt;typed prices&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEF0F2;strokeColor=#5F6670;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="790" y="270" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-21" value="&lt;b&gt;silver.loyalty&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EEF0F2;strokeColor=#5F6670;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="790" y="360" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-22" value="&lt;b&gt;gold.fact_orders&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FBF0C9;strokeColor=#8A6A0A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="90" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-23" value="&lt;b&gt;gold.daily_sales&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FBF0C9;strokeColor=#8A6A0A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="180" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-24" value="&lt;b&gt;gold.dim_customer&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FBF0C9;strokeColor=#8A6A0A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="270" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-25" value="&lt;b&gt;gold.dim_product&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FBF0C9;strokeColor=#8A6A0A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="360" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-26" value="&lt;b&gt;gold.customer_contacts&lt;/b&gt;&lt;br&gt;&lt;i&gt;PII masked unless pii_readers&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FBF0C9;strokeColor=#8A6A0A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="450" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-27" value="&lt;b&gt;CFO dashboard&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="180" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-28" value="&lt;b&gt;Analysts&lt;/b&gt;&lt;br&gt;&lt;i&gt;row filters &amp;amp; masks&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="450" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.14;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-8" target="flow-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-9" target="flow-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.86;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-10" target="flow-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.14;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-12" target="flow-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-12" target="flow-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.86;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-12" target="flow-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-35" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-11" target="flow-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-36" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-13" target="flow-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-37" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-14" target="flow-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-15" target="flow-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-16" target="flow-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-40" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-17" target="flow-21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-41" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-18" target="flow-22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-42" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-19" target="flow-24">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="215.0" />
+              <mxPoint x="1030" y="305.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-43" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-20" target="flow-25">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="305.0" />
+              <mxPoint x="1040" y="395.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-19" target="flow-26">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="232.5" />
+              <mxPoint x="1050" y="485.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-22" target="flow-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-46" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-23" target="flow-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-47" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="flow-26" target="flow-28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cicd" name="4. CI/CD and configuration">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cicd-1" value="&lt;b&gt;CI/CD: code in Git, values outside Git, no stored secrets&lt;/b&gt;" style="text;html=1;fontSize=18;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="0" width="1000" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-2" value="&lt;b&gt;Engineer (engineer.test)&lt;/b&gt;&lt;br&gt;Git folder / laptop CLI" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-3" value="&lt;b&gt;GitHub repo (public)&lt;/b&gt; · names only, no values" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EAF3DE;strokeColor=#3B6D11;fontSize=12;align=center;verticalAlign=top;spacing=8;container=1;collapsible=0;recursiveResize=0;fillOpacity=45;" vertex="1" parent="1">
+          <mxGeometry x="320" y="100" width="320" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-4" value="&lt;b&gt;src/&lt;/b&gt;&lt;br&gt;notebooks &amp;amp; SQL, read widgets" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EAF3DE;strokeColor=#3B6D11;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="cicd-3">
+          <mxGeometry x="20" y="50" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-5" value="&lt;b&gt;databricks.yml&lt;/b&gt;&lt;br&gt;${var.storage_account}, ${var.deployer_sp}" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EAF3DE;strokeColor=#3B6D11;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="cicd-3">
+          <mxGeometry x="20" y="140" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-6" value="&lt;b&gt;.github/workflows/deploy.yml&lt;/b&gt;&lt;br&gt;BUNDLE_VAR_… = vars.…" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EAF3DE;strokeColor=#3B6D11;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="cicd-3">
+          <mxGeometry x="20" y="230" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-7" value="&lt;b&gt;GitHub repo Variables&lt;/b&gt;&lt;br&gt;STORAGE_ACCOUNT, DEPLOYER_SP_APP_ID&lt;br&gt;&lt;i&gt;outside Git&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EAF3DE;strokeColor=#3B6D11;fontSize=12;align=center;verticalAlign=middle;spacing=8;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="480" width="320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-8" value="&lt;b&gt;Entra ID&lt;/b&gt;&lt;br&gt;federated credential on sp-retailco-deployer" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="720" y="60" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-9" value="&lt;b&gt;GitHub Actions&lt;/b&gt;&lt;br&gt;validate → deploy -t prod" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EAF3DE;strokeColor=#3B6D11;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="720" y="220" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-10" value="&lt;b&gt;Databricks · dev target&lt;/b&gt;&lt;br&gt;[dev engineer_test] prefix&lt;br&gt;&lt;i&gt;schedules paused&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="60" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-11" value="&lt;b&gt;Databricks · prod target&lt;/b&gt;&lt;br&gt;run_as sp-retailco-deployer&lt;br&gt;&lt;i&gt;schedules live&lt;/i&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="220" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-12" value="&lt;b&gt;Key Vault → secret scope retailco&lt;/b&gt;&lt;br&gt;passwords read at run time" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="480" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-13" value="commit, PR, merge" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cicd-2" target="cicd-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-14" value="bundle deploy -t dev" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cicd-2" target="cicd-10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="30" />
+              <mxPoint x="1170" y="30" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cicd-15" value="on merge to main" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cicd-3" target="cicd-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-16" value="BUNDLE_VAR_*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cicd-7" target="cicd-9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="850" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cicd-17" value="OIDC token" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cicd-9" target="cicd-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-18" value="bundle deploy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cicd-9" target="cicd-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-19" value="secrets" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#444441;fontSize=11;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cicd-12" target="cicd-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

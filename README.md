@@ -3,7 +3,7 @@
 ## 1 Overview
 This is a exercise data platform just for practice.
 
-![Architecture Diagram](./assets/retailco_archi.png)
+![Architecture Diagram](./assets/architecture/retailco-architecture-1. Azure architecture.drawio.png)
 
 | Source | Owned by | Arrives as | Built-in problems you'll have to handle |
 |---|---|---|---|
@@ -89,8 +89,8 @@ Mock data being generated referencing the generate-source-data notebook
 
 sql-password: sql db password
 
-# 5 Bronze ingestion
-There are 4 bronze tables, they will be ingested in separate notebooks, 1 notebook per table.
+# 5 Bronze Ingestion (Code-first approach)
+There are 4 bronze tables, they will be ingested in separate notebooks, 1 notebook per table manually via code notebooks first.
 
 | Bronze table | Source | Method | Why this method |
 |---|---|---|---|
@@ -99,3 +99,77 @@ There are 4 bronze tables, they will be ingested in separate notebooks, 1 notebo
 | `bronze.customers_cdc` | CDC CSV files in landing/source_files | Auto Loader | Ensures change files are tracked and not missed or double-loaded |
 | `bronze.crm_loyalty` | Azure SQL table | Lakehouse Federation + watermark | Reads directly from the live database; no files required |
 
+Key concepts:
+- COPY INTO: SQL-based file ingestion. Tracks previously loaded files, making repeated runs idempotent.
+- Auto Loader: Incrementally discovers and processes new files without manually tracking them.
+- Schema evolution: Detects new source columns and updates the Bronze table schema.
+- Schema hints: Specify expected data types for important columns during ingestion.
+- _rescued_data: Preserves unexpected or malformed data that cannot be parsed correctly.
+- _source_file: Records the original file path for data lineage and troubleshooting.
+- _ingested_at: Records when the data entered Bronze.
+- Checkpoint: Tracks streaming progress and processed files. Each Auto Loader stream needs its own checkpoint.
+- Watermark: Uses a timestamp such as updated_at to identify records that have changed since the previous load.
+- Lakehouse Federation: Allows external database tables to be queried through Unity Catalog without first copying the data.
+
+Other considerations: 
+- Raw data: Keep source values as STRING where appropriate. Type conversion and data cleansing happen in Silver.
+- Snapshot history: Append daily product snapshots instead of overwriting them, so historical changes can be tracked.
+- Auto Loader: Use cloudFiles with schemaLocation and checkpointLocation. These serve different purposes.
+- Schema changes: With the default addNewColumns behaviour, Auto Loader may stop once when a new column appears. Rerunning allows ingestion to continue with the updated schema.
+- Bad records: Preserve malformed data using _rescued_data instead of silently dropping it.
+- CDC sequence: Store seq as BIGINT, not STRING, to ensure numeric ordering is correct.
+- Watermark: Use MAX(updated_at) to identify new or updated records. Use COALESCE with an initial timestamp for the first load.
+- Credentials: Store database passwords in Databricks Secrets. Never hard-code credentials in notebooks.
+
+Checkpoint vs watermark
+| Feature | Checkpoint | Watermark |
+|---|---|---|
+| Used by | Auto Loader / Structured Streaming | Batch incremental ingestion |
+| Tracks | Processed files and streaming progress | Latest processed timestamp |
+| Purpose | Avoid reprocessing previously discovered files | Identify new or updated database records |
+| Example | `checkpointLocation` | `MAX(updated_at)` |
+
+<sub>Important: Deleting a checkpoint can cause Auto Loader to process previously loaded files again, introducing duplicates into Bronze.</sub>
+
+# 6 Bronze to Silver (Code-first approach)
+Build clean, deduplicated, and properly typed Silver tables from Bronze using hand-written SQL and PySpark.
+
+| Silver table | Processing pattern | Key activities |
+|---|---|---|
+| `silver.orders` | Streaming + `foreachBatch` MERGE | Incremental processing, data cleansing, deduplication, type conversion, timezone handling |
+| `silver.order_lines` | Streaming + `foreachBatch` MERGE | Explode nested order items into individual order lines |
+| `silver.orders_quarantine` | Append | Capture invalid records with rejection reasons |
+| `silver.customers` | Batch MERGE (SCD Type 1) | Apply latest CDC changes, handle deletes, prevent out-of-order updates |
+| `silver.customers_history` | Hand-written SCD Type 2 MERGE | Maintain customer history with effective dates and current-record flags |
+| `silver.products` | Snapshot MERGE | Synchronise product data and handle missing products with soft deletes |
+| `silver.loyalty` | Full rebuild | Recreate the table using the latest record per customer |
+
+Key concepts:
+- Data cleansing:	Use TRY_CAST, timestamp conversion and standardisation such as UPPER(TRIM()).
+- Deduplication: Use ROW_NUMBER() to keep the latest record per business key before MERGE.
+- Quarantine: Separate invalid records and store rejection reasons for investigation.
+- Incremental processing: Use readStream + foreachBatch to process new Bronze records.
+- MERGE: Insert new records and update existing records without creating duplicates.
+- CDC ordering: Use s.seq > t.seq to prevent older changes overwriting newer records.
+- SCD Type 1: Overwrite existing records; only the latest version is retained.
+- SCD Type 2: Preserve historical versions with effective dates and current-record flags.
+- Soft delete: Mark records as inactive instead of physically deleting them.
+- Snapshot sync: Compare against the latest complete snapshot to identify new, changed and missing records.
+- Full rebuild: Recreate smaller tables from the source of truth when incremental processing is unnecessary.
+- Constraints: Use CHECK constraints to enforce important data quality rules.
+
+Other key considerations
+- Orders: Store timestamps in UTC and derive order_date_sg for Singapore reporting.
+- Quarantine: Use txnAppId and txnVersion to prevent duplicate appends when a streaming batch is retried.
+- MERGE: Deduplicate source records first; multiple source rows matching the same target key can cause MERGE failures.
+- Customers: Always apply the CDC sequence ordering guard (s.seq > t.seq).
+- SCD Type 2: Process business days in order. Close the previous record and insert a new version when customer attributes change.
+- Products: Only use NOT MATCHED BY SOURCE with a complete snapshot. Soft deletes preserve historical references.
+- Loyalty: Full rebuild is suitable for small tables where simplicity is preferable to incremental logic.
+
+Idempotency check:
+1. Run all Silver notebooks.
+2. Record row counts for every Silver table.
+3. Rerun all notebooks (for SCD2, rerun the last processed day).
+4. Record row counts again and compare.
+5. Check Delta table history for unnecessary inserts, updates or deletes.

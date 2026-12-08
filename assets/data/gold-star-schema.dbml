@@ -1,0 +1,68 @@
+// RetailCo gold layer: star schema
+// Paste into https://dbdiagram.io
+
+Table gold.fact_orders [note: 'Grain: one row per order. Revenue lives here.'] {
+  order_id string [pk]
+  date_key date [ref: > gold.dim_date.date_key]
+  order_ts_utc timestamp
+  customer_sk bigint [ref: > gold.dim_customer.customer_sk, note: 'customer version at order time (as-of join)']
+  customer_id string
+  customer_country_at_order string
+  status string
+  channel string
+  amount "decimal(12,2)"
+  revenue_sgd "decimal(12,2)" [note: 'amount if PAID, else 0']
+}
+
+Table gold.fact_order_lines [note: 'Grain: one row per order line. Units only, no revenue.'] {
+  order_id string [ref: > gold.fact_orders.order_id]
+  line_no int
+  date_key date [ref: > gold.dim_date.date_key]
+  product_id string [ref: > gold.dim_product.product_id]
+  qty int
+
+  indexes {
+    (order_id, line_no) [pk]
+  }
+}
+
+Table gold.dim_customer [note: 'One row per customer version (SCD2)'] {
+  customer_sk bigint [pk]
+  customer_id string
+  name string
+  country string
+  city string
+  valid_from timestamp
+  valid_to timestamp
+  is_current boolean
+  current_loyalty_tier string
+}
+
+Table gold.dim_product {
+  product_id string [pk]
+  product_name string
+  category string
+  list_price_sgd "decimal(10,2)"
+  is_active boolean
+}
+
+Table gold.dim_date {
+  date_key date [pk]
+  year int
+  quarter int
+  month int
+  month_name string
+  day_name string
+  is_weekend boolean
+}
+
+TableGroup facts {
+  gold.fact_orders
+  gold.fact_order_lines
+}
+
+TableGroup dimensions {
+  gold.dim_customer
+  gold.dim_product
+  gold.dim_date
+}

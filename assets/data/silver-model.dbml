@@ -1,0 +1,88 @@
+// RetailCo silver layer: cleaned, deduplicated, conformed
+// Paste into https://dbdiagram.io
+
+Table silver.orders [note: 'One row per order (AUTO CDC, SCD1). Resent files collapse to the latest version.'] {
+  order_id string [pk]
+  customer_id string [ref: > silver.customers.customer_id]
+  order_ts_utc timestamp [note: 'converted from Singapore local time']
+  order_date_sg date
+  status string
+  currency string
+  amount "decimal(12,2)"
+  channel string
+  _source_file string
+  _ingested_at timestamp
+}
+
+Table silver.order_lines [note: 'One row per item in an order'] {
+  order_id string [ref: > silver.orders.order_id]
+  line_no int
+  sku string [ref: > silver.products.product_id]
+  qty int
+
+  indexes {
+    (order_id, line_no) [pk]
+  }
+}
+
+Table silver.orders_quarantine [note: 'Rows that failed validation: all bronze.orders columns (key ones shown) plus reason. Kept, never dropped.'] {
+  order_id string
+  customer_id string
+  amount string [note: 'still raw text, may be invalid']
+  order_ts string
+  reason string
+  _source_file string
+  _ingested_at timestamp
+}
+
+Table silver.customers [note: 'Current state of each customer (AUTO CDC, SCD1). Deletes applied.'] {
+  customer_id string [pk]
+  name string
+  email string [note: 'PII']
+  country string
+  city string
+  seq bigint [note: 'CDC sequence number of the latest change']
+  changed_at timestamp
+}
+
+Table silver.customers_history [note: 'Full history (AUTO CDC, SCD2). A new version only when country or city changes.'] {
+  customer_id string [ref: > silver.customers.customer_id]
+  name string
+  email string [note: 'PII']
+  country string
+  city string
+  changed_at timestamp
+  __START_AT bigint [note: 'seq when this version began']
+  __END_AT bigint [note: 'seq when it ended; null = current version']
+}
+
+Table silver.products [note: 'Current product list from the latest nightly snapshot'] {
+  product_id string [pk]
+  product_name string
+  category string
+  price_sgd "decimal(10,2)" [note: 'typed with TRY_CAST']
+  is_active boolean [note: 'false once missing from the latest snapshot']
+}
+
+Table silver.loyalty [note: 'Latest loyalty row per customer, from the CRM federation job'] {
+  customer_id string [pk, ref: - silver.customers.customer_id]
+  tier string
+  points int
+  updated_at timestamp
+}
+
+TableGroup orders {
+  silver.orders
+  silver.order_lines
+  silver.orders_quarantine
+}
+
+TableGroup customers {
+  silver.customers
+  silver.customers_history
+  silver.loyalty
+}
+
+TableGroup products {
+  silver.products
+}
